@@ -1,3 +1,5 @@
+
+
 ## 仿京东地址选择器JDSelector，处理了加载中、加载失败、填充历史选中数据、滑动切换等
 ### 啰嗦几句
 前不久有个业务需求要用到地址选择器，发现京东的地址选择器比大家常用的滚轮选择器更加人性化。
@@ -59,6 +61,10 @@ public interface SelectorDataProvider {
 - 说一下`JDSelector.java`的构造函数，其他逻辑看源码吧
 
 ```
+public JDSelector(Context context, int maxDeep) {
+    this(context, maxDeep, null, null);
+}
+
 public JDSelector(Context context, int maxDeep, List<SelectorItem> selectedList, List<List<SelectorItem>> dataList) {
 // selectedList 初始状态选中的数据，index对应层级，默认为null
 // dataList 初始状态下每个层级要展示的数据，默认为null
@@ -68,5 +74,3 @@ public JDSelector(Context context, int maxDeep, List<SelectorItem> selectedList,
 
 ### 源码
 [Github](https://github.com/fglfgl/JDSelector)
-
-
